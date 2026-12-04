@@ -2,12 +2,24 @@
 
 ## 版本变动日志
 
-### 0.9.0b2
+### 0.9.3
+
+- 修复单个聊天签到失败（例如大模型请求出错）导致整轮签到中断的问题。跳过失败的聊天后继续签到其余聊天，并清理消息等待状态（#146）
+
+### 0.9.2
+
+- 固定依赖 `kurigram==2.2.27`，适配新版事件循环接口，修复登录和任务启动失败的问题（#145）
+- 使用 `ForumTopic.name` 输出话题名称，修复登录和查询话题时的字段访问错误
+- 修复登出时客户端尚未初始化导致会话无法清理的问题
+- 保留省略端口的代理配置，SOCKS4/5 默认使用 `1080`，HTTP 默认使用 `8080`
+- 修复计算题答案带引号时无法匹配 InlineKeyboard 按钮的问题（#144）
+
+### 0.9.0
+- 新增 `list-folders` 和 `--from-folder`，支持从 Telegram 普通对话 Folder 加载手动添加的对话
+- 兼容 Kurigram 同步与异步论坛话题解析接口
 - 修复连续动作处理中已消费消息占位导致 `wait_for` 崩溃的问题
 - `根据图片选择选项` 动作支持图片与 InlineKeyboard 按钮分离的验证码场景
 - 将版本变动日志从 README 移至独立的 `CHANGELOG.md`
-
-### 0.9.0b1
 - 监控配置支持 `send_text_template`，可将正则捕获结果或消息文本渲染到自动回复内容中
 - 修复图片消息中的计算题无法识别 `caption` 的问题
 - `回复计算题` 动作在存在 InlineKeyboard 选项时，会将按钮选项传给大模型并点击匹配按钮
@@ -102,12 +114,24 @@
 
 ## Changelog
 
-### 0.9.0b2
+### 0.9.3
+
+- Fix check-in runs ending early when one chat fails, such as after an AI request error. Skip the failed chat, clear its message wait state, and continue with the remaining chats (#146).
+
+### 0.9.2
+
+- Pin `kurigram==2.2.27` and adapt to its event loop changes to fix login and task startup failures (#145).
+- Read topic names from `ForumTopic.name` to fix topic output during login and topic queries.
+- Initialize the connected client before logout so session cleanup can complete.
+- Preserve proxy URLs without an explicit port by defaulting SOCKS4/5 to `1080` and HTTP to `8080`.
+- Fix InlineKeyboard button matching when calculation answers contain surrounding quotes (#144).
+
+### 0.9.0
+- Add `list-folders` and `--from-folder` to load manually added chats from regular Telegram folders
+- Support both synchronous and asynchronous Kurigram forum topic parsers
 - Fix `wait_for` crashes caused by consumed message placeholders during multi-action flows
 - Support captcha flows where the image and InlineKeyboard buttons are sent as separate messages for `ChooseOptionByImageAction`
 - Move the changelog out of README files and into standalone `CHANGELOG.md`
-
-### 0.9.0b1
 - Add `send_text_template` support for monitor configs, allowing regex captures or message text to be rendered into automatic replies
 - Fix calculation questions in image messages not being detected from `caption`
 - When `ReplyByCalculationProblemAction` sees InlineKeyboard options, pass those options to the LLM and click the matching button
